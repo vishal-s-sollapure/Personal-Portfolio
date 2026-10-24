@@ -6,178 +6,113 @@ import {
   Database, 
   Wrench, 
   Code2, 
-  FileCode2, 
-  FileText, 
-  Palette, 
-  Monitor, 
-  Grid, 
-  Sparkles, 
-  Terminal, 
-  Bot, 
+  CheckCircle2, 
   Cpu, 
-  Wand2, 
-  Network, 
-  CheckSquare, 
-  Server, 
-  Lock, 
-  Shield, 
-  Boxes, 
-  GitBranch, 
-  Code, 
-  Globe, 
-  Layers, 
-  Send 
+  Sparkles,
+  Layers,
+  Terminal,
+  Server
 } from 'lucide-react';
 import { skillCategories } from '../data/portfolioData';
 
-// Map icon string names to actual Lucide components
-const iconMap = {
-  Layout,
-  Brain,
-  Database,
-  Wrench,
-  Code2,
-  FileCode2,
-  FileText,
-  Palette,
-  Monitor,
-  Grid,
-  Sparkles,
-  Terminal,
-  Bot,
-  Cpu,
-  Wand2,
-  Network,
-  CheckSquare,
-  Server,
-  Lock,
-  Shield,
-  Boxes,
-  GitBranch,
-  Code,
-  Globe,
-  Layers,
-  Send
-};
-
 export default function Skills() {
-  const [selectedCategory, setSelectedCategory] = useState('all');
+  const [activeCategory, setActiveCategory] = useState('all');
 
-  const filteredCategories = selectedCategory === 'all' 
-    ? skillCategories 
-    : skillCategories.filter(cat => cat.id === selectedCategory);
+  const filteredCategories = activeCategory === 'all'
+    ? skillCategories
+    : skillCategories.filter(cat => cat.id === activeCategory);
 
   return (
-    <section id="skills" className="py-24 bg-[#090d16] relative overflow-hidden">
-      {/* Background accents */}
-      <div className="absolute top-1/2 right-0 w-96 h-96 bg-cyan-500/5 rounded-full blur-[100px] pointer-events-none" />
-      <div className="absolute bottom-0 left-0 w-96 h-96 bg-violet-500/5 rounded-full blur-[100px] pointer-events-none" />
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <section id="skills" className="py-28 bg-[#191316] relative border-t border-[#49323C]/50">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-xs font-mono">
-            <Cpu className="w-3.5 h-3.5" />
-            <span>Technical Capabilities</span>
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 pb-6 border-b border-[#49323C] gap-6">
+          <div className="space-y-3 max-w-2xl">
+            <div className="inline-flex items-center gap-2 text-xs font-mono text-[#BB786D] uppercase tracking-wider">
+              <span>02 &bull; Capabilities</span>
+            </div>
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#F0DCE2] tracking-tight">
+              Skills &amp; Technical <span className="font-editorial italic font-normal text-[#D6A19A]">Matrix</span>
+            </h2>
+            <p className="text-sm sm:text-base text-[#C2AEB5] leading-relaxed">
+              Organized technical proficiencies structured around production frontend engineering, generative AI systems, and robust database modeling.
+            </p>
           </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-100 tracking-tight">
-            Skills & <span className="text-gradient">Tech Matrix</span>
-          </h2>
-          <p className="text-slate-400 text-base sm:text-lg">
-            Structured skill sets encompassing responsive frontend engineering, generative AI integration, RAG architectures, and modern cloud developer workflows.
-          </p>
 
-          {/* Filter Pills */}
-          <div className="flex flex-wrap justify-center gap-2 pt-4">
+          {/* Category Filter Pills */}
+          <div className="flex flex-wrap gap-1.5 self-start md:self-end">
             <button
-              onClick={() => setSelectedCategory('all')}
-              className={`px-4 py-2 rounded-xl text-xs font-medium transition-all duration-200 ${
-                selectedCategory === 'all'
-                  ? 'bg-gradient-to-r from-cyan-500 to-blue-600 text-slate-950 font-bold shadow-lg shadow-cyan-500/20'
-                  : 'bg-slate-900 text-slate-400 border border-slate-800 hover:text-slate-200'
+              onClick={() => setActiveCategory('all')}
+              className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all duration-200 ${
+                activeCategory === 'all'
+                  ? 'bg-[#33232B] text-[#F0DCE2] border border-[#84445C] font-semibold'
+                  : 'bg-[#21191D] text-[#A18D96] border border-[#49323C] hover:text-[#F0DCE2] hover:bg-[#291D23]'
               }`}
             >
-              All Skills ({skillCategories.reduce((acc, cat) => acc + cat.skills.length, 0)})
+              All Categories
             </button>
-            {skillCategories.map((cat) => {
-              const IconComp = iconMap[cat.icon] || Cpu;
-              return (
-                <button
-                  key={cat.id}
-                  onClick={() => setSelectedCategory(cat.id)}
-                  className={`px-4 py-2 rounded-xl text-xs font-medium transition-all duration-200 flex items-center gap-2 ${
-                    selectedCategory === cat.id
-                      ? 'bg-gradient-to-r from-cyan-500 to-blue-600 text-slate-950 font-bold shadow-lg shadow-cyan-500/20'
-                      : 'bg-slate-900 text-slate-400 border border-slate-800 hover:text-slate-200'
-                  }`}
-                >
-                  <IconComp className="w-3.5 h-3.5" />
-                  {cat.title}
-                </button>
-              );
-            })}
+            {skillCategories.map((cat) => (
+              <button
+                key={cat.id}
+                onClick={() => setActiveCategory(cat.id)}
+                className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all duration-200 ${
+                  activeCategory === cat.id
+                    ? 'bg-[#33232B] text-[#F0DCE2] border border-[#84445C] font-semibold'
+                    : 'bg-[#21191D] text-[#A18D96] border border-[#49323C] hover:text-[#F0DCE2] hover:bg-[#291D23]'
+                }`}
+              >
+                {cat.title}
+              </button>
+            ))}
           </div>
         </div>
 
-        {/* Categories Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+        {/* Structured Disciplines Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {filteredCategories.map((category, index) => {
-            const CategoryIcon = iconMap[category.icon] || Cpu;
-
             return (
               <motion.div
                 key={category.id}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                className="glass-panel rounded-2xl p-6 sm:p-8 border border-slate-800/80 hover:border-slate-700 transition-all duration-300 group hover:shadow-xl hover:shadow-cyan-950/10"
+                transition={{ duration: 0.45, delay: index * 0.1 }}
+                className="rounded-xl bg-[#291D23] border border-[#49323C] p-6 sm:p-7 space-y-6 transition-colors hover:border-[#84445C]/80"
               >
-                {/* Category Header */}
-                <div className="flex items-start gap-4 pb-6 mb-6 border-b border-slate-800">
-                  <div className="w-12 h-12 rounded-xl bg-gradient-to-tr from-cyan-500/20 to-violet-500/20 border border-cyan-500/30 flex items-center justify-center text-cyan-400 shrink-0 group-hover:scale-110 transition-transform duration-300">
-                    <CategoryIcon className="w-6 h-6" />
-                  </div>
+                {/* Discipline Header */}
+                <div className="flex items-start justify-between pb-4 border-b border-[#49323C]">
                   <div>
-                    <h3 className="text-xl font-bold text-slate-100 group-hover:text-cyan-400 transition-colors">
+                    <h3 className="text-xl font-bold text-[#F0DCE2] tracking-tight">
                       {category.title}
                     </h3>
-                    <p className="text-xs text-slate-400 mt-1">
+                    <p className="text-xs text-[#A18D96] mt-1">
                       {category.description}
                     </p>
                   </div>
+                  <span className="text-[11px] font-mono text-[#BB786D] bg-[#21191D] px-2.5 py-1 rounded border border-[#49323C]">
+                    {category.skills.length} Technologies
+                  </span>
                 </div>
 
-                {/* Skill Items List */}
-                <div className="space-y-4">
-                  {category.skills.map((skill, sIdx) => {
-                    const SkillIcon = iconMap[skill.icon] || Code2;
-
-                    return (
-                      <div key={sIdx} className="space-y-1.5">
-                        <div className="flex items-center justify-between text-xs font-medium">
-                          <span className="text-slate-300 flex items-center gap-2">
-                            <SkillIcon className="w-3.5 h-3.5 text-cyan-400" />
-                            {skill.name}
-                          </span>
-                          <span className="font-mono text-slate-400">{skill.level}%</span>
-                        </div>
-
-                        {/* Progress Bar Container */}
-                        <div className="h-2 w-full bg-slate-900 rounded-full overflow-hidden p-0.5 border border-slate-800/60">
-                          <motion.div
-                            initial={{ width: 0 }}
-                            whileInView={{ width: `${skill.level}%` }}
-                            viewport={{ once: true }}
-                            transition={{ duration: 1, delay: 0.2 + sIdx * 0.05 }}
-                            className="h-full rounded-full bg-gradient-to-r from-cyan-500 via-blue-500 to-violet-500"
-                          />
-                        </div>
+                {/* Clean, Non-Gimmicky Skills List */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  {category.skills.map((skill) => (
+                    <div
+                      key={skill.name}
+                      className="p-3 rounded-lg bg-[#21191D] border border-[#49323C]/70 flex items-center justify-between text-xs transition-colors hover:border-[#84445C]/60"
+                    >
+                      <div className="flex items-center gap-2">
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#BB786D]" />
+                        <span className="font-medium text-[#F0DCE2]">{skill.name}</span>
                       </div>
-                    );
-                  })}
+                      <span className="text-[10px] font-mono text-[#A18D96]">
+                        {skill.level >= 90 ? 'Production' : 'Proficient'}
+                      </span>
+                    </div>
+                  ))}
                 </div>
+
               </motion.div>
             );
           })}

@@ -9,9 +9,9 @@ import Footer from './components/Footer';
 
 export default function App() {
   return (
-    <div className="min-h-screen bg-[#090d16] text-slate-100 selection:bg-cyan-500 selection:text-slate-900 font-sans">
+    <div className="min-h-screen bg-[#191316] text-[#F0DCE2] selection:bg-[#84445C] selection:text-[#F0DCE2] font-sans antialiased">
       <Navbar />
-      <main>
+      <main className="space-y-0">
         <Hero />
         <Skills />
         <Projects />
