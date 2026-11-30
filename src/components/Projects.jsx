@@ -45,11 +45,10 @@ export default function Projects() {
                       {project.category}
                     </span>
                     <span
-                      className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-mono border ${
-                        isLive
+                      className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-mono border ${isLive
                           ? 'bg-[#D97789]/10 border-[#D97789]/35 text-[#F5F2F6]'
                           : 'bg-[#0D0B0E] border-[#2B242E] text-[#A39BA8]'
-                      }`}
+                        }`}
                     >
                       {isLive && <span className="w-1.5 h-1.5 rounded-full bg-[#D97789]" aria-hidden="true" />}
                       {project.status}
