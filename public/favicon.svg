@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="14" fill="#0D0B0E" />
+  <rect x="2" y="2" width="60" height="60" rx="12" stroke="#2B242E" stroke-width="2" />
+  <text x="12" y="42" font-family="system-ui, -apple-system, sans-serif" font-size="28" font-weight="700" letter-spacing="-1.5" fill="#F5F2F6">VS</text>
+  <circle cx="50" cy="40" r="4" fill="#D97789" />
+</svg>
