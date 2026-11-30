@@ -2,7 +2,6 @@ export const personalInfo = {
   name: "Vishal S Sollapure",
   title: "Full-Stack & AI/GenAI Specialist",
   location: "Yelahanka, Bengaluru, KA",
-  address: "No 2/9, Kamakshipura, Hesaraghatta Hobli, Yelahanka, Bengaluru - 560089",
   email: "vishalssollapure@gmail.com",
   phone: "7795511748",
   roles: [
@@ -24,7 +23,6 @@ export const education = {
   institution: "Aditya College of Engineering and Technology",
   duration: "2025 - Present",
   location: "Yelahanka, Bengaluru",
-  address: "No 2/9, Kamakshipura, Hesaraghatta Hobli, Yelahanka, Bengaluru - 560089",
   details: "Specializing in Artificial Intelligence, Machine Learning, Data Structures, Algorithms, and Software Engineering principles."
 };
 
