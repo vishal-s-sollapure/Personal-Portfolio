@@ -1,187 +1,144 @@
 import React from 'react';
-import { 
-  Mail, 
-  Phone, 
-  MapPin, 
-  Github, 
-  Linkedin, 
-  ArrowUp, 
-  ArrowUpRight
-} from 'lucide-react';
+import { Mail, MapPin, Github, Linkedin, ArrowUp, ArrowUpRight, Copy } from 'lucide-react';
 import { personalInfo } from '../data/portfolioData';
 
-export default function Footer() {
+export default function Footer({ onCopyEmail }) {
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   return (
-    <footer id="contact" className="bg-[#21191D] border-t border-[#49323C] pt-24 pb-12 relative overflow-hidden">
+    <footer id="contact" className="bg-[#0D0B0E] pt-20 pb-12 relative overflow-hidden">
+      <div
+        className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[560px] h-[240px] pointer-events-none opacity-15 blur-[120px]"
+        style={{ background: 'radial-gradient(circle, #D97789 0%, #C88A73 50%, transparent 75%)' }}
+        aria-hidden="true"
+      />
+
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        
-        {/* Contact Banner Header */}
-        <div className="rounded-2xl bg-[#291D23] border border-[#49323C] p-8 sm:p-12 mb-20 space-y-6">
+        {/* Contact Card */}
+        <div className="rounded-2xl bg-[#171419] border border-[#2B242E] p-7 sm:p-10 mb-14">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            
-            <div className="lg:col-span-8 space-y-4">
-              <div className="inline-flex items-center gap-2 text-xs font-mono text-[#BB786D] uppercase tracking-wider">
-                <span className="w-2 h-2 rounded-full bg-[#84445C]" />
-                <span>05 &bull; Inquiries &amp; Collaboration</span>
-              </div>
-              
-              <h3 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-[#F0DCE2] tracking-tight">
-                Let's engineer something <span className="font-editorial italic font-normal text-[#D6A19A]">extraordinary</span>.
-              </h3>
-              
-              <p className="text-sm sm:text-base text-[#C2AEB5] max-w-xl leading-relaxed">
-                Currently open for software engineering internships, frontend web development roles, and generative AI research projects. Feel free to initiate contact directly.
+            <div className="lg:col-span-7 space-y-4">
+              <span className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-[#D97789]">
+                <span className="w-2 h-2 rounded-full bg-[#D97789]" aria-hidden="true" />
+                <span>05 / Get In Touch</span>
+              </span>
+
+              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-[#F5F2F6]">
+                Have a problem worth building?
+              </h2>
+
+              <p className="text-sm sm:text-base text-[#A39BA8] max-w-xl leading-relaxed">
+                I&apos;m open to internship opportunities, collaborations, and interesting engineering conversations.
               </p>
 
-              {/* Direct Actions */}
-              <div className="flex flex-wrap gap-3.5 pt-2">
+              <div className="flex flex-wrap items-center gap-3 pt-2">
                 <a
-                  href={`mailto:${personalInfo.email}`}
-                  className="btn-primary"
+                  href={`mailto:${personalInfo.email}?subject=Hello%20Vishal%20-%20Portfolio%20Inquiry`}
+                  className="btn-primary text-sm"
                 >
-                  <Mail className="w-4 h-4 text-[#F0DCE2]" />
-                  <span>{personalInfo.email}</span>
-                  <ArrowUpRight className="w-3.5 h-3.5 text-[#F0DCE2]" />
+                  <Mail className="w-4 h-4" />
+                  <span>Send Email</span>
+                  <ArrowUpRight className="w-4 h-4" />
                 </a>
 
-                <a
-                  href={`tel:${personalInfo.phone}`}
-                  className="btn-secondary"
+                <button
+                  type="button"
+                  onClick={() => onCopyEmail?.()}
+                  className="btn-secondary text-sm"
                 >
-                  <Phone className="w-4 h-4 text-[#BB786D]" />
-                  <span>+91 {personalInfo.phone}</span>
-                </a>
+                  <Copy className="w-4 h-4 text-[#D97789]" />
+                  <span>{personalInfo.email}</span>
+                </button>
               </div>
             </div>
 
-            {/* Contact Details Card */}
-            <div className="lg:col-span-4 rounded-xl bg-[#21191D] border border-[#49323C] p-6 space-y-4">
-              <div className="text-xs font-mono text-[#BB786D] uppercase tracking-wider font-semibold">
-                Direct Channels
+            {/* Direct Channels */}
+            <div className="lg:col-span-5 rounded-xl bg-[#0D0B0E] border border-[#2B242E] p-5 sm:p-6 space-y-4">
+              <div className="text-xs font-mono uppercase tracking-wider text-[#C88A73]">
+                Direct Links &amp; Location
               </div>
-              
-              <div className="space-y-3 text-xs text-[#C2AEB5]">
-                <div className="flex items-start gap-3">
-                  <MapPin className="w-4 h-4 text-[#BB786D] shrink-0 mt-0.5" />
-                  <span className="leading-snug">{personalInfo.address}</span>
-                </div>
-                
+
+              <div className="space-y-3 text-xs sm:text-sm text-[#A39BA8]">
                 <div className="flex items-center gap-3">
-                  <Github className="w-4 h-4 text-[#BB786D] shrink-0" />
-                  <a 
-                    href={personalInfo.socials.github} 
-                    target="_blank" 
-                    rel="noreferrer" 
-                    className="hover:text-[#F0DCE2] underline decoration-[#49323C] hover:decoration-[#BB786D] transition-colors"
+                  <MapPin className="w-4 h-4 text-[#D97789] shrink-0" />
+                  <span>Bengaluru, Karnataka, India</span>
+                </div>
+
+                <div className="flex items-center gap-3">
+                  <Mail className="w-4 h-4 text-[#D97789] shrink-0" />
+                  <a
+                    href={`mailto:${personalInfo.email}`}
+                    className="text-[#F5F2F6] hover:text-[#D97789] transition-colors truncate"
+                  >
+                    {personalInfo.email}
+                  </a>
+                </div>
+
+                <div className="flex items-center gap-3">
+                  <Github className="w-4 h-4 text-[#C88A73] shrink-0" />
+                  <a
+                    href={personalInfo.socials.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[#F5F2F6] hover:text-[#D97789] transition-colors truncate"
                   >
                     github.com/vishal-s-sollapure
                   </a>
                 </div>
-                
+
                 <div className="flex items-center gap-3">
-                  <Linkedin className="w-4 h-4 text-[#BB786D] shrink-0" />
-                  <a 
-                    href={personalInfo.socials.linkedin} 
-                    target="_blank" 
-                    rel="noreferrer" 
-                    className="hover:text-[#F0DCE2] underline decoration-[#49323C] hover:decoration-[#BB786D] transition-colors"
+                  <Linkedin className="w-4 h-4 text-[#C88A73] shrink-0" />
+                  <a
+                    href={personalInfo.socials.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[#F5F2F6] hover:text-[#D97789] transition-colors truncate"
                   >
                     linkedin.com/in/vishal-s-sollapure-0bb4b2384
                   </a>
                 </div>
               </div>
             </div>
-
           </div>
         </div>
 
-        {/* Footer Navigation Bar */}
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8 pb-12 border-b border-[#49323C] text-xs">
-          
-          {/* Brand Column */}
-          <div className="md:col-span-2 space-y-3">
-            <div className="flex items-center gap-2">
-              <span className="font-bold text-base text-[#F0DCE2] tracking-tight">
-                Vishal S Sollapure<span className="text-[#BB786D]">.</span>
-              </span>
-            </div>
-            <p className="text-xs text-[#A18D96] leading-relaxed max-w-sm">
-              Full-Stack Web Developer &amp; AI Engineer crafting modern React architectures, RAG pipelines with Gemini API, and production web applications.
+        {/* Minimal Footer Row */}
+        <div className="pt-8 border-t border-[#2B242E] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#A39BA8]">
+          <div className="space-y-1">
+            <p className="font-display font-semibold text-[#F5F2F6]">
+              Vishal S Sollapure<span className="text-[#D97789]">.</span>
+            </p>
+            <p className="font-mono text-[11px] text-[#A39BA8]">
+              &copy; {new Date().getFullYear()} Vishal S Sollapure &bull; Bengaluru, India
             </p>
           </div>
 
-          {/* Navigation Links */}
-          <div className="space-y-2">
-            <span className="text-xs font-mono text-[#F0DCE2] uppercase tracking-wider block font-semibold">
-              Index
-            </span>
-            <ul className="space-y-1.5 text-[#C2AEB5]">
-              <li><a href="#about" className="hover:text-[#F0DCE2] transition-colors">About</a></li>
-              <li><a href="#projects" className="hover:text-[#F0DCE2] transition-colors">Projects</a></li>
-              <li><a href="#skills" className="hover:text-[#F0DCE2] transition-colors">Skills Matrix</a></li>
-              <li><a href="#experience" className="hover:text-[#F0DCE2] transition-colors">Experience &amp; Education</a></li>
-              <li><a href="#achievements" className="hover:text-[#F0DCE2] transition-colors">Achievements</a></li>
-            </ul>
-          </div>
-
-          {/* Connect & Back to Top */}
-          <div className="space-y-4 flex flex-col justify-between">
-            <div>
-              <span className="text-xs font-mono text-[#F0DCE2] uppercase tracking-wider block font-semibold mb-2">
-                Profiles
-              </span>
-              <div className="flex items-center gap-2">
-                <a
-                  href={personalInfo.socials.github}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="p-2 rounded-lg bg-[#291D23] border border-[#49323C] text-[#C2AEB5] hover:text-[#F0DCE2] hover:border-[#84445C] transition-colors"
-                  title="GitHub"
-                >
-                  <Github className="w-4 h-4" />
-                </a>
-                <a
-                  href={personalInfo.socials.linkedin}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="p-2 rounded-lg bg-[#291D23] border border-[#49323C] text-[#C2AEB5] hover:text-[#F0DCE2] hover:border-[#84445C] transition-colors"
-                  title="LinkedIn"
-                >
-                  <Linkedin className="w-4 h-4" />
-                </a>
-                <a
-                  href={`mailto:${personalInfo.email}`}
-                  className="p-2 rounded-lg bg-[#291D23] border border-[#49323C] text-[#C2AEB5] hover:text-[#F0DCE2] hover:border-[#84445C] transition-colors"
-                  title="Email"
-                >
-                  <Mail className="w-4 h-4" />
-                </a>
-              </div>
-            </div>
-
+          <div className="flex flex-wrap items-center gap-4 font-mono text-[11px]">
+            <a href="#projects" className="hover:text-[#F5F2F6] transition-colors">
+              Projects
+            </a>
+            <a href="#skills" className="hover:text-[#F5F2F6] transition-colors">
+              Skills
+            </a>
+            <a href="#experience" className="hover:text-[#F5F2F6] transition-colors">
+              Experience
+            </a>
+            <a href="#achievements" className="hover:text-[#F5F2F6] transition-colors">
+              Achievements
+            </a>
             <button
+              type="button"
               onClick={scrollToTop}
-              className="px-3 py-1.5 rounded-lg bg-[#291D23] hover:bg-[#33232B] border border-[#49323C] text-[#C2AEB5] hover:text-[#F0DCE2] text-xs font-mono flex items-center gap-1.5 self-start transition-colors"
+              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-[#171419] border border-[#2B242E] hover:border-[#D97789]/55 text-[#F5F2F6] transition-colors"
+              aria-label="Scroll back to top"
             >
-              <ArrowUp className="w-3.5 h-3.5 text-[#BB786D]" />
+              <ArrowUp className="w-3 h-3 text-[#D97789]" />
               <span>Top</span>
             </button>
           </div>
-
         </div>
-
-        {/* Bottom Metadata */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-[#A18D96] gap-4 font-mono">
-          <p>&copy; {new Date().getFullYear()} Vishal S Sollapure &bull; All Rights Reserved.</p>
-          <p className="text-[11px] text-[#A18D96]">
-            Plum, Dusty Rose &amp; Clay Editorial Design System
-          </p>
-        </div>
-
       </div>
     </footer>
   );
