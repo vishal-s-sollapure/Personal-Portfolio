@@ -189,7 +189,7 @@ export default function ChatWidget() {
                 onChange={(e) => setInputQuery(e.target.value)}
                 placeholder="Ask about projects, skills..."
                 aria-label="Ask a question about Vishal's portfolio"
-                className="flex-1 bg-[#0D0B0E] border border-[#2B242E] focus:border-[#D97789] rounded-lg px-3 py-2 text-xs text-[#F5F2F6] placeholder-[#7E7584] focus:outline-none transition-colors"
+                className="flex-1 bg-[#0D0B0E] border border-[#2B242E] focus:border-[#D97789] rounded-lg px-3 py-2 text-xs text-[#F5F2F6] placeholder-[#938A9A] focus:outline-none transition-colors"
               />
               <button
                 type="submit"

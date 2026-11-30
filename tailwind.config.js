@@ -18,7 +18,7 @@ export default {
         ink: {
           primary: '#F5F2F6',
           secondary: '#A39BA8',
-          muted: '#7E7584',
+          muted: '#938A9A',
         },
         accent: {
           rose: '#D97789',

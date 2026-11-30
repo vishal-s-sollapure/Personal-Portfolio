@@ -10,7 +10,7 @@ const TOKEN_COLORS = {
   var: 'text-[#D6C7DC]',
   type: 'text-[#C88A73]',
   num: 'text-[#D97789]',
-  comment: 'text-[#7E7584] italic',
+  comment: 'text-[#938A9A] italic',
   op: 'text-[#A39BA8]',
 };
 
@@ -115,7 +115,7 @@ export default function CodeEditorVisual() {
                   isShown ? 'opacity-100' : 'opacity-0'
                 }`}
               >
-                <span className="select-none w-5 text-right text-[#7E7584] text-[11px] shrink-0">
+                <span className="select-none w-5 text-right text-[#938A9A] text-[11px] shrink-0">
                   {index + 1}
                 </span>
                 <pre className="whitespace-pre font-mono text-xs m-0">

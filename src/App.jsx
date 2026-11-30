@@ -26,26 +26,42 @@ export default function App() {
 
   const handleCopyEmail = useCallback(async () => {
     const email = personalInfo.email;
-    try {
-      if (navigator.clipboard && window.isSecureContext) {
+    let copied = false;
+
+    if (navigator.clipboard && window.isSecureContext) {
+      try {
         await navigator.clipboard.writeText(email);
-      } else {
+        copied = true;
+      } catch {
+        copied = false;
+      }
+    }
+
+    if (!copied) {
+      try {
         const textarea = document.createElement('textarea');
         textarea.value = email;
+        textarea.setAttribute('readonly', '');
         textarea.style.position = 'fixed';
+        textarea.style.top = '-9999px';
         textarea.style.opacity = '0';
         document.body.appendChild(textarea);
         textarea.focus();
         textarea.select();
-        document.execCommand('copy');
+        copied = document.execCommand('copy');
         document.body.removeChild(textarea);
+      } catch {
+        copied = false;
       }
+    }
+
+    if (copied) {
       showToast({
         title: 'Email copied to clipboard',
         description: email,
         variant: 'success',
       });
-    } catch {
+    } else {
       showToast({
         title: 'Copy unavailable',
         description: `Email directly at ${email}`,
